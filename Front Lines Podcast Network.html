@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front Lines Media — Podcast Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-50: #fafafa;
+    --gray-100: #f4f4f5;
+    --gray-200: #e4e4e7;
+    --gray-300: #d4d4d8;
+    --gray-400: #a1a1aa;
+    --gray-500: #71717a;
+    --gray-600: #52525b;
+    --gray-700: #3f3f46;
+    --gray-800: #27272a;
+    --gray-900: #18181b;
+    --accent: #6366f1;
+    --accent-light: #818cf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--gray-900) 0%, #1e1b4b 50%, #312e81 100%);
+    color: var(--white);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(99,102,241,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(129,140,248,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: var(--accent-light);
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+  }
+  .hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    max-width: 600px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 40px;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+
+  /* FILTER BAR */
+  .filter-section {
+    max-width: 1200px;
+    margin: -30px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+  .filter-bar {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .filter-bar label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--gray-50);
+  }
+  .search-input:focus { border-color: var(--accent); background: var(--white); }
+  .search-input::placeholder { color: var(--gray-400); }
+  .filter-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-tag {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-600);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .filter-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-tag.active {
+    background: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+  }
+
+  /* SHOW COUNT */
+  .results-bar {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    font-size: 14px;
+    color: var(--gray-500);
+  }
+  .results-bar span { font-weight: 700; color: var(--gray-900); }
+
+  /* CARDS GRID */
+  .grid-section {
+    max-width: 1200px;
+    margin: 16px auto 0;
+    padding: 0 24px 80px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 0;
+    border: 1.5px solid var(--gray-200);
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    border-color: var(--accent-light);
+    box-shadow: 0 8px 32px rgba(99,102,241,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Card top area with artwork */
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 24px 0;
+  }
+  .card-artwork {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .card-artwork img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-artwork .fallback-initials {
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .card-top-text {
+    flex: 1;
+    min-width: 0;
+    padding-top: 4px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .card-body { padding: 16px 24px 0; }
+  .card-description {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .card-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+  .card-icp {
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: var(--gray-50);
+    border-radius: 10px;
+    border: 1px solid var(--gray-100);
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--gray-100);
+    margin-top: auto;
+  }
+  .card-categories { display: flex; gap: 6px; flex-wrap: wrap; }
+  .card-cat {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    white-space: nowrap;
+  }
+  .card-cat.cat-cyber { background: #fef2f2; color: #dc2626; }
+  .card-cat.cat-ai { background: #f0f9ff; color: #0284c7; }
+  .card-cat.cat-data { background: #fefce8; color: #ca8a04; }
+  .card-cat.cat-ops { background: #ecfdf5; color: #059669; }
+  .card-cat.cat-defense { background: #faf5ff; color: #7c3aed; }
+  .card-cat.cat-health { background: #fdf2f8; color: #db2777; }
+  .card-cat.cat-energy { background: #f0fdf4; color: #16a34a; }
+  .card-cat.cat-commerce { background: #fff7ed; color: #ea580c; }
+  .card-cat.cat-fintech { background: #fffbeb; color: #d97706; }
+  .card-cat.cat-hiring { background: #f5f3ff; color: #7c3aed; }
+  .card-cat.cat-mfg { background: #f0f9ff; color: #0369a1; }
+  .card-cat.cat-gtm { background: #fef3c7; color: #b45309; }
+  .card-cat.cat-staffing { background: #fce7f3; color: #be185d; }
+  .card-cat.cat-construction { background: #fef9c3; color: #a16207; }
+  .card-cat.cat-web3 { background: #ede9fe; color: #6d28d9; }
+
+  .spotify-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: #1DB954;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .spotify-link:hover { background: #1ed760; }
+  .spotify-link svg { width: 16px; height: 16px; }
+
+  .fl-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: linear-gradient(135deg, var(--gray-900) 0%, #1e1b4b 100%);
+    padding: 64px 40px;
+    text-align: center;
+    color: var(--white);
+  }
+  .cta-section h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .cta-section p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    margin: 0 auto 28px;
+  }
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .cta-button:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .footer {
+    padding: 32px 40px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--gray-400);
+    background: var(--gray-900);
+  }
+  .footer a { color: var(--accent-light); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 60px 24px 48px; }
+    .hero h1 { font-size: 32px; }
+    .hero-stats { gap: 24px; }
+    .hero-stat-number { font-size: 28px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .filter-bar { flex-direction: column; align-items: stretch; }
+    .cta-section h2 { font-size: 26px; }
+    .card-artwork { width: 64px; height: 64px; }
+  }
+
+  .card { opacity: 0; animation: fadeIn 0.4s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-400);
+    font-size: 16px;
+    grid-column: 1 / -1;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Podcast Network</div>
+    <h1>Front Lines Media</h1>
+    <p>We produce B2B podcasts for category-defining companies. Browse our shows to find the right fit for your clients.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number">5,000+</div>
+        <div class="hero-stat-label">Episodes Produced</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">20+</div>
+        <div class="hero-stat-label">Industries Covered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-section">
+  <div class="filter-bar">
+    <label>Search:</label>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search by show name, industry, or guest role...">
+    <div class="filter-tags" id="filterTags">
+      <div class="filter-tag active" data-filter="all">All Shows</div>
+      <div class="filter-tag" data-filter="cyber">Cybersecurity</div>
+      <div class="filter-tag" data-filter="ai">AI &amp; Data</div>
+      <div class="filter-tag" data-filter="ops">Operations</div>
+      <div class="filter-tag" data-filter="defense">Defense</div>
+      <div class="filter-tag" data-filter="commerce">Commerce</div>
+      <div class="filter-tag" data-filter="health">Healthcare</div>
+      <div class="filter-tag" data-filter="energy">Energy</div>
+      <div class="filter-tag" data-filter="gtm">GTM &amp; Marketing</div>
+      <div class="filter-tag" data-filter="hiring">Hiring &amp; Talent</div>
+    </div>
+  </div>
+</div>
+
+<div class="results-bar" id="resultsBar">
+  Showing <span id="visibleCount">0</span> shows
+</div>
+
+<!-- CARDS -->
+<div class="grid-section">
+  <div class="cards-grid" id="cardsGrid"></div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Have a client who'd be a great guest?</h2>
+  <p>We'd love to hear from you. Reach out and we'll find the perfect show match.</p>
+  <a href="mailto:holly@frontlines.io?subject=Guest%20Recommendation%20for%20Front%20Lines%20Podcast" class="cta-button">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    holly@frontlines.io
+  </a>
+</div>
+
+<div class="footer">
+  &copy; 2026 Front Lines Media &middot; <a href="https://www.frontlines.io" target="_blank">frontlines.io</a>
+</div>
+
+<script>
+// Gradient palette for artwork fallbacks
+const GRADIENTS = [
+  'linear-gradient(135deg, #6366f1, #818cf8)',
+  'linear-gradient(135deg, #ec4899, #f472b6)',
+  'linear-gradient(135deg, #f59e0b, #fbbf24)',
+  'linear-gradient(135deg, #10b981, #34d399)',
+  'linear-gradient(135deg, #ef4444, #f87171)',
+  'linear-gradient(135deg, #8b5cf6, #a78bfa)',
+  'linear-gradient(135deg, #06b6d4, #22d3ee)',
+  'linear-gradient(135deg, #f97316, #fb923c)',
+  'linear-gradient(135deg, #14b8a6, #2dd4bf)',
+  'linear-gradient(135deg, #3b82f6, #60a5fa)',
+  'linear-gradient(135deg, #d946ef, #e879f9)',
+  'linear-gradient(135deg, #0ea5e9, #38bdf8)',
+];
+
+function getInitials(name) {
+  return name.split(/[\s&:]+/).filter(w => w.length > 0 && w[0] === w[0].toUpperCase()).map(w => w[0]).slice(0, 2).join('');
+}
+
+const SHOWS = [
+  {
+    name: "SHIPPED!",
+    description: "A show for operations leaders in logistics and supply chain, unpacking how AI is reshaping the way teams manage fulfillment, inventory, and end-to-end operations.",
+    icp: "VP of Supply Chain, Director of Logistics, Head of Operations, Chief Supply Chain Officer, VP of Fulfillment",
+    categories: ["ops"], catLabels: ["Operations", "Supply Chain"], catClasses: ["cat-ops", "cat-ops"],
+    spotify: "https://open.spotify.com/show/2dbS6C5RNWy9jhNvrKNbOv", flOwned: false
+  },
+  {
+    name: "Chief AI Officer",
+    description: "Candid conversations with Chief AI Officers and startup founders about real deployment stories and what it actually takes to drive AI adoption at scale inside enterprises.",
+    icp: "Chief AI Officer, Chief Data Officer, CTO, VP of AI/ML, Head of AI Strategy, SVP of Digital Transformation",
+    categories: ["ai"], catLabels: ["AI & Enterprise"], catClasses: ["cat-ai"],
+    spotify: "https://open.spotify.com/show/3BkAIqacfYT1qCtycZyVTW", appleId: 1743193351, flOwned: false
+  },
+  {
+    name: "2030",
+    description: "Exploring the strategic decisions and emerging trends that will define business in the next decade, featuring executives navigating AI transformation and long-range planning.",
+    icp: "CEO, Chief Strategy Officer, Chief AI Officer, Chief Digital Officer, VP of Corporate Strategy",
+    categories: ["ai"], catLabels: ["AI & Strategy"], catClasses: ["cat-ai"],
+    spotify: "https://open.spotify.com/show/5k6mYfNxOyG1kQqUwAbx1h", flOwned: false
+  },
+  {
+    name: "AI 2030",
+    description: "Cutting through the noise to help business leaders understand what AI will actually look like inside their organizations, with no-fluff conversations on strategy, implementation, and long-term impact.",
+    icp: "CEO, Chief AI Officer, CTO, VP of AI Strategy, Head of Digital Transformation, COO",
+    categories: ["ai"], catLabels: ["AI & Strategy"], catClasses: ["cat-ai"],
+    spotify: "https://open.spotify.com/show/7sXRMmkn8dJ1pyc6dwbN3J", flOwned: false
+  },
+  {
+    name: "Brilliant Commerce",
+    description: "Celebrating iconic brands that deeply connect with their customers through direct relationships and first-party data. The show champions the belief that every brand needs to be a direct-to-consumer brand.",
+    icp: "CEO/Founder, CMO, VP/Director of E-commerce, VP/Director of Growth, CTO, Chief Data Officer, VP of Technology",
+    categories: ["commerce"], catLabels: ["DTC & Commerce"], catClasses: ["cat-commerce"],
+    spotify: "https://open.spotify.com/show/3pf7JKmxiuhnNRPjJK5TNH", flOwned: false
+  },
+  {
+    name: "Future of Threat Intelligence",
+    description: "Exploring the shift from reactive detection to proactive threat management with top cybersecurity leaders who demonstrate how to anticipate and neutralize threats before they strike.",
+    icp: "CISO, VP/Director of Threat Intelligence, VP of Security Operations, Head of Cyber Threat Intelligence, Chief Risk Officer",
+    categories: ["cyber"], catLabels: ["Cybersecurity"], catClasses: ["cat-cyber"],
+    spotify: "https://open.spotify.com/show/0671lFjPIgX6k2jYRrWrf4", flOwned: false
+  },
+  {
+    name: "Data Innovators",
+    description: "Spotlighting technical data leaders solving complex, mission-critical challenges at enterprise scale\u2014unpacking innovations, hard-won lessons, and proven strategies for building high-performance data infrastructure.",
+    icp: "VP of Data Engineering, Chief Data Officer, Director of Data Platform, Head of Data Infrastructure, Platform Architects",
+    categories: ["ai"], catLabels: ["Data Engineering"], catClasses: ["cat-data"],
+    spotify: "https://open.spotify.com/show/6d4sAbSWJwMruQaICBozOx", appleId: 1836507547, flOwned: false
+  },
+  {
+    name: "Beyond the Alert",
+    description: "Celebrating SOC professionals as heroes and visionaries, showcasing how AI augments rather than replaces security analysts while exploring the future of security operations.",
+    icp: "VP/Director/Head of Security Operations, SOC Director, Director of Threat Detection & Response, Head of SOC",
+    categories: ["cyber"], catLabels: ["Cybersecurity", "AI"], catClasses: ["cat-cyber", "cat-ai"],
+    spotify: "https://open.spotify.com/show/49amXAmCaEyniDZ6HtD7nB", flOwned: false
+  },
+  {
+    name: "Manufacturing the Future",
+    description: "Helping manufacturing leaders embrace technology to streamline operations and prepare for what lies ahead through actionable insights and real-world stories from practitioners navigating digital transformation.",
+    icp: "CEO/President, CFO, COO, CRO, VP/Director of Operations, VP of Supply Chain, VP of Product Management",
+    categories: ["ops"], catLabels: ["Manufacturing"], catClasses: ["cat-mfg"],
+    spotify: "https://open.spotify.com/show/6rKlbozaYZPzk9gphFzTuk", flOwned: false
+  },
+  {
+    name: "Climbing the Stack",
+    description: "IT executives who've made the climb to VP, Director, and CIO share the career-defining decisions and hard-won lessons that got them there. A career and leadership show for IT professionals reaching for the C-suite.",
+    icp: "CIO, VP of IT, Director of IT, Head of Enterprise Technology, VP of Infrastructure, CISO",
+    categories: ["ai"], catLabels: ["IT Leadership"], catClasses: ["cat-ai"],
+    spotify: "https://open.spotify.com/show/5fJOhXU3qrODBA2BJcHQC9", flOwned: false
+  },
+  {
+    name: "Derivatives Decoded",
+    description: "Institutional-grade insight into digital asset derivatives\u2014futures, options, swaps\u2014through conversations with leading traders, quants, and risk managers navigating the evolving crypto markets.",
+    icp: "Head of Trading, Chief Investment Officer, Head of Risk Management, Director of Digital Assets, Quantitative Strategist",
+    categories: ["fintech"], catLabels: ["Fintech & Crypto"], catClasses: ["cat-fintech"],
+    spotify: "https://open.spotify.com/show/05P7FHgsFhh7MMUUKRYiZ0", flOwned: false
+  },
+  {
+    name: "AI Impact",
+    description: "Conversations with technology leaders about what's actually driving results with AI\u2014and what isn't\u2014as companies face mounting pressure to show ROI on their AI initiatives.",
+    icp: "CIO, CTO, Chief Data Officer, VP of Technology, Head of Enterprise AI, Director of IT Strategy",
+    categories: ["ai"], catLabels: ["AI & Enterprise"], catClasses: ["cat-ai"],
+    spotify: "https://open.spotify.com/show/2xcTWqdFhSQLnxY5mTjUgs", flOwned: false
+  },
+  {
+    name: "AI CX Innovators",
+    description: "How artificial intelligence is transforming customer experience in contact centers, featuring enterprise leaders actively implementing AI-driven CX solutions\u2014not just theorizing about them.",
+    icp: "Director/VP of Contact Centers, Director/VP of Customer Experience, Director/VP of Customer Service, Chief Customer Officer",
+    categories: ["ai", "ops"], catLabels: ["AI", "CX Operations"], catClasses: ["cat-ai", "cat-ops"],
+    spotify: "https://open.spotify.com/show/0XpZj9bW7OkgXYgRX4DOTJ", flOwned: false
+  },
+  {
+    name: "StepOne",
+    description: "A shortform podcast for tech founders who don't have time for hour-long interviews. Every 10–15 minute episode covers the critical first move a successful founder made that unlocked everything else.",
+    icp: "CEO/Founder (B2B Tech), CTO, VP of Engineering, Early-Stage Investor, Head of Product",
+    categories: ["gtm"], catLabels: ["Founders", "GTM"], catClasses: ["cat-gtm", "cat-gtm"],
+    spotify: "https://open.spotify.com/show/1MeCRAJSVf9Fud0AKrIwit", flOwned: true
+  },
+  {
+    name: "Smarter Sourcing",
+    description: "Elevating sourcing and procurement from a back-office function to a strategic driver of business value by showcasing how top procurement leaders navigate complexity, drive innovation, and secure their seat at the executive table.",
+    icp: "Chief Procurement Officer, Chief Supply Chain Officer, CFO, VP/SVP/Director of Procurement, VP of Strategic Sourcing",
+    categories: ["ops"], catLabels: ["Procurement"], catClasses: ["cat-ops"],
+    spotify: "https://open.spotify.com/show/1uSOOeGNgSUl4ysmKgxjiE", flOwned: false
+  },
+  {
+    name: "Human Element",
+    description: "Celebrating investigators who transition from government to private sector, focusing on leadership journeys, career transitions, and lessons learned in cyber investigations.",
+    icp: "Head/Director of Fraud or Financial Crime, Director/VP of Threat Intelligence, Head of Cyber Crime, Director of Cyber Analysis, CISO (Financial Services)",
+    categories: ["cyber"], catLabels: ["Cybersecurity", "Investigations"], catClasses: ["cat-cyber", "cat-cyber"],
+    spotify: "https://open.spotify.com/show/5OpQqUb1Z5cS1vpB2UB3VG", appleId: 1812895529, flOwned: false
+  },
+  {
+    name: "DatAInnovators & Builders",
+    description: "For data leaders navigating the gap between AI ambition and real results\u2014featuring CDOs, CTOs, and data architects who've built data systems at scale and moved AI from pilot to production.",
+    icp: "Chief Data Officer, Chief Data & Analytics Officer, VP of Data Engineering, Head of Data Platform, Director of Data Architecture",
+    categories: ["ai"], catLabels: ["Data & AI"], catClasses: ["cat-data"],
+    spotify: "https://open.spotify.com/show/59bdFx6RcCvPfrIOmA8TEj", flOwned: false
+  },
+  {
+    name: "The Future Current",
+    description: "How technology, data analytics, and operational innovation are transforming clean energy asset performance and accelerating the transition to sustainable power.",
+    icp: "CTO in Renewable Energy, VP of Asset Management, VP of Operations & Maintenance, Chief Investment Officer (Clean Energy), Head of Data Science",
+    categories: ["energy"], catLabels: ["Clean Energy", "Technology"], catClasses: ["cat-energy", "cat-ai"],
+    spotify: "https://open.spotify.com/show/2YhlDfTfTL91rK4DpdokP9", appleId: 1834232197, flOwned: false
+  },
+  {
+    name: "Detection at Scale",
+    description: "Technical discussions about real-world security operations challenges, detection engineering practices, and how teams scale their security programs\u2014with actionable takeaways from practitioners and leaders.",
+    icp: "VP/CISO, Detection Engineers, Threat Engineering Leaders, Security Architects, SOC Leaders",
+    categories: ["cyber"], catLabels: ["Cybersecurity"], catClasses: ["cat-cyber"],
+    spotify: "https://open.spotify.com/show/6xa9t5dty4eH0UXDQXIew9", flOwned: false
+  },
+  {
+    name: "The AI Data Fabric Show",
+    description: "Focused on the practical execution gap\u2014how to actually implement modern data architectures, treating data fabric as the connective tissue that transforms technical possibilities into business outcomes.",
+    icp: "Chief Data Officer, Chief Analytics Officer, CIO, VP of Data/Analytics, VP of IT (mid-market), Data Leaders",
+    categories: ["ai"], catLabels: ["Data & AI"], catClasses: ["cat-data"],
+    spotify: "https://open.spotify.com/show/3ShyGPAl82pkzrGP4gtjpZ", flOwned: false
+  },
+  {
+    name: "Future of Data Security",
+    description: "Champions a risk-centric approach to enterprise data security, focusing on protecting the most vulnerable unstructured data sources that employees and AI systems access daily.",
+    icp: "CISO, CIO, Chief Privacy Officer, Chief Data Officer, VP/Director of Data Security",
+    categories: ["cyber"], catLabels: ["Cybersecurity", "Data Security"], catClasses: ["cat-cyber", "cat-data"],
+    spotify: "https://open.spotify.com/show/5ebWiSIOVVG17av9qMUq13", flOwned: false
+  },
+  {
+    name: "DIB Innovators",
+    description: "Celebrating the brilliant minds driving technological innovation within the Defense Industrial Base\u2014exploring experiences, strategies, and insights of leaders advancing defense capabilities.",
+    icp: "Founder/CEO, CTO, Chief Innovation Officer, VP of Engineering, VP of Operations, VP of Product Development",
+    categories: ["defense"], catLabels: ["Defense Tech"], catClasses: ["cat-defense"],
+    spotify: "https://open.spotify.com/show/5Z3PpCHsglA3uk2S6dCRBP", flOwned: false
+  },
+  {
+    name: "1 Idea",
+    description: "A masterclass-style video series providing actionable career advice for current and aspiring engineering leaders\u2014specific tactics on promotions, raises, and leadership challenges.",
+    icp: "CTO, VP of Engineering, Director of Engineering, Engineering Manager",
+    categories: ["ai", "hiring"], catLabels: ["Engineering", "Leadership"], catClasses: ["cat-ai", "cat-hiring"],
+    spotify: "https://open.spotify.com/show/79wpyIubxifugXCvLuPE9a", flOwned: false
+  },
+  {
+    name: "Web3 Security",
+    description: "Deep dives into securing decentralized systems\u2014featuring security leads, protocol founders, and researchers sharing lessons on smart contract auditing and protecting on-chain value.",
+    icp: "Head of Security, Protocol Founder, Smart Contract Auditor, Security Research Lead, CTO (Web3), DeFi Protocol Co-Founder",
+    categories: ["cyber"], catLabels: ["Web3", "Security"], catClasses: ["cat-web3", "cat-cyber"],
+    spotify: "https://open.spotify.com/show/7emm50Tn1NISxQXWLNlwah", flOwned: false
+  },
+  {
+    name: "Defense Disrupted",
+    description: "How AI, machine learning, and autonomous systems are transforming national security\u2014featuring former military commanders, defense acquisition experts, and technology founders.",
+    icp: "Former Senior Military Officer, Defense Program Executive, Head of National Security (Tech), Director of Defense Innovation, VP of Defense (Aerospace)",
+    categories: ["defense"], catLabels: ["Defense Tech", "AI"], catClasses: ["cat-defense", "cat-ai"],
+    spotify: "https://open.spotify.com/show/6R3MwZEn8MjUvtDGb4xfYj", flOwned: false
+  },
+  {
+    name: "How I Hire",
+    description: "Senior GTM leaders\u2014CROs, CMOs, VPs of Sales\u2014reveal their playbooks for finding, vetting, and landing top executive talent and building exceptional teams.",
+    icp: "Chief Revenue Officer, CMO, VP of Sales, VP of Revenue Operations, Chief People Officer, CEO/Founder (scaling GTM team)",
+    categories: ["hiring", "gtm"], catLabels: ["Hiring", "GTM"], catClasses: ["cat-hiring", "cat-gtm"],
+    spotify: "https://open.spotify.com/show/53yCHlPfLSMFimtv0riPyM", appleId: 1815290152, flOwned: false
+  },
+  {
+    name: "Humans of Staffing",
+    description: "Real-world stories and operational wisdom of staffing agency owners navigating the evolution from manual processes to technology-enabled, compliant operations.",
+    icp: "Owner/Founder of Staffing Agency, CEO of Staffing Firm, VP of Operations, COO, CFO, Labor Law Attorney",
+    categories: ["hiring"], catLabels: ["Staffing", "Operations"], catClasses: ["cat-staffing", "cat-ops"],
+    spotify: "https://open.spotify.com/show/4huU43yvns4lSUHUABtdN2", flOwned: false
+  },
+  // === FRONT LINES SHOWS ===
+  {
+    name: "Unicorn Builders",
+    description: "B2B tech founders who've built companies worth $1B+ share the go-to-market journeys, pivotal decisions, and inflection points that made it happen. A masterclass in GTM from the top 2.5%.",
+    icp: "CEO/Co-Founder (B2B SaaS, post-Series B), Chief Revenue Officer, CMO, VP of Sales (hypergrowth)",
+    categories: ["gtm"], catLabels: ["GTM & Founders"], catClasses: ["cat-gtm"],
+    spotify: "https://open.spotify.com/show/3gJRxIchesQ7riClbZzXts", flOwned: true
+  },
+  {
+    name: "Behind the Category",
+    description: "Behind-the-scenes with founders and operators who have created\u2014or are actively creating\u2014market categories. Real-world case studies and tactical lessons on category design and market leadership.",
+    icp: "CEO/Founder (B2B Tech), CMO, Chief Strategy Officer, VP of Product Marketing, Head of Category Design",
+    categories: ["gtm"], catLabels: ["Category Design"], catClasses: ["cat-gtm"],
+    spotify: "https://open.spotify.com/show/7dyb4yPYrvteqQrbEWnP1a", flOwned: true
+  },
+  {
+    name: "BUILDERS",
+    description: "Front Lines' flagship show about how founders get new technology adopted. With 1,200+ episodes, it's one of the most comprehensive archives of founder GTM wisdom in existence.",
+    icp: "CEO/Founder (B2B Tech, Seed to Series C), Chief Revenue Officer, VP of Sales, VP of Marketing, Head of Business Development",
+    categories: ["gtm"], catLabels: ["Founders & GTM"], catClasses: ["cat-gtm"],
+    spotify: "https://open.spotify.com/show/7BkJcc4dvmKKCfi6pqxnVU", appleId: 1619104989, flOwned: true
+  },
+  {
+    name: "The Marketing Front Lines",
+    description: "B2B marketers sharing exactly how they're building pipelines, creating categories, and driving growth from the trenches\u2014no fluff, just practitioner-level strategy.",
+    icp: "CMO, VP of Marketing, Head of Demand Generation, Director of Product Marketing, Head of Content, Marketing Director (B2B SaaS)",
+    categories: ["gtm"], catLabels: ["Marketing"], catClasses: ["cat-gtm"],
+    spotify: "https://open.spotify.com/show/2FPys1nsSWA64JHEH4aGu4", flOwned: true
+  }
+];
+
+const grid = document.getElementById('cardsGrid');
+const searchInput = document.getElementById('searchInput');
+const filterTags = document.querySelectorAll('.filter-tag');
+const resultsCount = document.getElementById('visibleCount');
+
+// Hardcoded show artwork URLs (Spotify CDN - show-level art, not episode art)
+const HARDCODED_ART = {
+  "SHIPPED!": "https://i.scdn.co/image/ab67656300005f1faaacd7f7810bea2c32af38b3",
+  "2030": "https://i.scdn.co/image/ab67656300005f1fb06a51e58c48f88145f52e05",
+  "AI 2030": "https://i.scdn.co/image/ab67656300005f1fa5b79c68f14b02786263d234",
+  "AI Impact": "https://i.scdn.co/image/ab67656300005f1ffdce87934b8d6871dc398050",
+  "StepOne": "https://i.scdn.co/image/ab67656300005f1f6f9f7776122d5a39a0aac6be"
+};
+
+// Fetch artwork by Apple Podcasts ID (exact match, no wrong shows)
+async function fetchArtworkByAppleId(appleId) {
+  try {
+    const resp = await fetch('https://itunes.apple.com/lookup?id=' + appleId + '&entity=podcast');
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (!data.results || data.results.length === 0) return null;
+    const match = data.results[0];
+    return match.artworkUrl600 || match.artworkUrl100?.replace('100x100', '600x600') || null;
+  } catch { return null; }
+}
+
+// Search Apple Podcasts by name as last resort
+async function fetchArtworkBySearch(showName) {
+  try {
+    const searchTerm = showName.replace(/[!&]/g, ' ').trim();
+    const resp = await fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(searchTerm + ' podcast') + '&media=podcast&limit=5');
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (!data.results || data.results.length === 0) return null;
+    const nameLC = showName.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const exact = data.results.find(r => {
+      const rName = r.collectionName.toLowerCase().replace(/[^a-z0-9]/g, '');
+      return rName === nameLC || rName.includes(nameLC) || nameLC.includes(rName);
+    });
+    if (!exact) return null;
+    return exact.artworkUrl600 || exact.artworkUrl100?.replace('100x100', '600x600') || null;
+  } catch { return null; }
+}
+
+// Load all artwork then update card images
+async function loadAllArtwork() {
+  const promises = SHOWS.map(async (show) => {
+    // 1. Check hardcoded Spotify CDN URLs first
+    let url = HARDCODED_ART[show.name] || null;
+    // 2. Use Apple Podcasts Lookup API by exact ID (guaranteed correct show)
+    if (!url && show.appleId) {
+      url = await fetchArtworkByAppleId(show.appleId);
+    }
+    // 3. Last resort: search Apple Podcasts by name (with "front lines" to narrow results)
+    if (!url) {
+      url = await fetchArtworkBySearch(show.name);
+    }
+    if (url) {
+      const cards = document.querySelectorAll('[data-show="' + CSS.escape(show.name) + '"]');
+      cards.forEach(card => {
+        const img = card.querySelector('.card-artwork img');
+        const fallback = card.querySelector('.fallback-initials');
+        if (img) {
+          img.src = url;
+          img.onload = () => { img.style.display = 'block'; if (fallback) fallback.style.display = 'none'; };
+          img.onerror = () => { img.style.display = 'none'; if (fallback) fallback.style.display = 'flex'; };
+        }
+      });
+    }
+  });
+  await Promise.allSettled(promises);
+}
+
+function renderCards(filter, query) {
+  filter = filter || 'all';
+  query = (query || '').toLowerCase();
+  grid.innerHTML = '';
+  let count = 0;
+
+  SHOWS.forEach((show, i) => {
+    const matchesFilter = filter === 'all' || show.categories.includes(filter);
+    const matchesQuery = !query ||
+      show.name.toLowerCase().includes(query) ||
+      show.description.toLowerCase().includes(query) ||
+      show.icp.toLowerCase().includes(query) ||
+      show.catLabels.some(l => l.toLowerCase().includes(query));
+
+    if (!matchesFilter || !matchesQuery) return;
+    count++;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.show = show.name;
+    card.style.animationDelay = Math.min(count * 0.04, 0.3) + 's';
+
+    const gradient = GRADIENTS[i % GRADIENTS.length];
+    const initials = getInitials(show.name);
+    const hardcodedArt = HARDCODED_ART[show.name] || null;
+
+    const spotifyHTML = show.spotify
+      ? '<a href="' + show.spotify + '" target="_blank" class="spotify-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Listen</a>'
+      : '';
+
+    const flBadge = show.flOwned ? '<span class="fl-badge">FL Original</span>' : '';
+
+    const catTags = show.catLabels.map((label, idx) =>
+      '<span class="card-cat ' + (show.catClasses[idx] || '') + '">' + label + '</span>'
+    ).join('');
+
+    card.innerHTML =
+      '<div class="card-top">' +
+        '<div class="card-artwork" style="background: ' + gradient + '">' +
+          '<img src="' + (hardcodedArt || '') + '" alt="" style="display:' + (hardcodedArt ? 'block' : 'none') + '">' +
+          '<span class="fallback-initials" style="display:' + (hardcodedArt ? 'none' : 'flex') + '">' + initials + '</span>' +
+        '</div>' +
+        '<div class="card-top-text">' +
+          '<div class="card-header">' +
+            '<div class="card-title">' + show.name + '</div>' +
+            flBadge +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-description">' + show.description + '</div>' +
+        '<div class="card-section-label">Ideal Guest Profile</div>' +
+        '<div class="card-icp">' + show.icp + '</div>' +
+      '</div>' +
+      '<div class="card-footer">' +
+        '<div class="card-categories">' + catTags + '</div>' +
+        spotifyHTML +
+      '</div>';
+
+    grid.appendChild(card);
+  });
+
+  if (count === 0) {
+    grid.innerHTML = '<div class="no-results">No shows match your search. Try a different keyword or filter.</div>';
+  }
+  resultsCount.textContent = count;
+}
+
+let activeFilter = 'all';
+filterTags.forEach(tag => {
+  tag.addEventListener('click', () => {
+    filterTags.forEach(t => t.classList.remove('active'));
+    tag.classList.add('active');
+    activeFilter = tag.dataset.filter;
+    renderCards(activeFilter, searchInput.value);
+  });
+});
+searchInput.addEventListener('input', () => renderCards(activeFilter, searchInput.value));
+
+// Initial render + load artwork
+renderCards();
+loadAllArtwork();
+</script>
+
+</body>
+</html>
